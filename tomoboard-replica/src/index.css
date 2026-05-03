@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Fredoka', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --color-island-sky: #7dd3fc;
+  --color-tomo-heading: #00334e;
+  --color-tomo-muted: #8e9aaf;
+  --color-tomodachi-orange: #ff7e15;
+  --color-tomodachi-yellow: #fde047;
+  --color-tomodachi-blue: #0ea5e9;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply font-sans text-slate-900 antialiased min-h-[100dvh] m-0;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Island backdrop: stepped sky / grass / sand (flat stops — not a decorative UI gradient). */
+.island-gradient {
+  background: linear-gradient(
+    var(--color-island-sky) 0%,
+    var(--color-island-sky) 60%,
+    #4ade80 60%,
+    #4ade80 85%,
+    #fef3c7 85%,
+    #fef3c7 100%
+  );
+}
+
+/* Drifting clouds (see bundled `jk` in `reference/scraped-html/main-*.js`). */
+@keyframes tomo-cloud-x {
+  0% {
+    transform: translate3d(calc(var(--sx, 45) * 1vw), 0, 0);
+  }
+  100% {
+    transform: translate3d(-135vw, 0, 0);
+  }
+}
+
+.animate-tomo-cloud {
+  animation-name: tomo-cloud-x;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-duration: var(--tomo-dur, 80s);
+  animation-delay: var(--tomo-delay, 0s);
+}
+
+.tomodachi-panel {
+  border-radius: 2rem;
+  border: 4px solid white;
+  background-color: color-mix(in oklab, white 90%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.tomodachi-button {
+  font-family: var(--font-display);
+  border-radius: 1rem;
+  border: none;
+  background-color: var(--color-tomodachi-orange);
+  color: white;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  transition: opacity 150ms ease;
+}
+
+.tomodachi-button:active {
+  opacity: 0.92;
+}
+
+.tomodachi-button-blue {
+  font-family: var(--font-display);
+  border-radius: 1rem;
+  border: none;
+  background-color: var(--color-tomodachi-blue);
+  color: white;
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
+  transition: opacity 150ms ease;
+}
+
+.tomodachi-button-blue:active {
+  opacity: 0.92;
+}
